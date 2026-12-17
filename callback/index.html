@@ -1,11 +1,26 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><meta charset="utf-8"><title>認証完了</title></head>
-<body>
-<p>認証が完了しました。アプリに戻ります…</p>
+<head><meta charset="utf-8"><title>隱崎ｨｼ繧ｳ繝ｼ繝・/title></head>
+<body style="font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 16px">
+<h2>隱崎ｨｼ縺悟ｮ御ｺ・＠縺ｾ縺励◆</h2>
+<p>荳九・繧ｳ繝ｼ繝峨ｒ繧ｳ繝斐・縺励※縲￣owerShell 縺ｮ逕ｻ髱｢縺ｫ雋ｼ繧贋ｻ倥￠縺ｦ縺上□縺輔＞縲・/p>
+<textarea id="code" rows="4" style="width:100%;font-size:14px" readonly></textarea>
+<p><button id="copy" style="font-size:16px;padding:8px 20px">繧ｳ繝ｼ繝峨ｒ繧ｳ繝斐・</button></p>
+<p id="msg"></p>
 <script>
-  var q = window.location.search || '';
-  window.location.replace('teslawatch://oauth/callback' + q);
+  var params = new URLSearchParams(window.location.search);
+  var code = params.get('code') || '';
+  document.getElementById('code').value = code;
+  document.getElementById('copy').onclick = function () {
+    var box = document.getElementById('code');
+    box.select();
+    navigator.clipboard.writeText(code).then(function () {
+      document.getElementById('msg').textContent = '繧ｳ繝斐・縺励∪縺励◆縲１owerShell縺ｫ雋ｼ繧贋ｻ倥￠縺ｦEnter繧呈款縺励※縺上□縺輔＞縲・;
+    }, function () {
+      document.execCommand('copy');
+      document.getElementById('msg').textContent = '繧ｳ繝斐・縺励∪縺励◆縲１owerShell縺ｫ雋ｼ繧贋ｻ倥￠縺ｦEnter繧呈款縺励※縺上□縺輔＞縲・;
+    });
+  };
 </script>
 </body>
 </html>
